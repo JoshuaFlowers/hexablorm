@@ -1,0 +1,93 @@
+:root {
+  --slime: #3fbf4a;
+  --slime-dark: #1f6e26;
+  --void: #8e44d6;
+  --void-dark: #4b1d7a;
+  --bg: #15161c;
+  --panel: #1f2129;
+  --text: #e8e8ee;
+  --muted: #9a9cab;
+  --capture: #ff5a5a;
+  --push: #ffad33;
+  --gold: #ffd54a;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+
+header {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.75rem 1.5rem; border-bottom: 1px solid #2b2d38;
+}
+h1 { margin: 0; font-size: 1.4rem; letter-spacing: 0.04em; }
+#status { font-weight: 600; padding: 0.35rem 0.9rem; border-radius: 999px; }
+#status.turn.slime { background: var(--slime-dark); }
+#status.turn.void { background: var(--void-dark); }
+#status.over { background: #444; }
+
+main { display: flex; gap: 1.5rem; padding: 1rem 1.5rem; align-items: flex-start; flex-wrap: wrap; }
+.board-wrap { flex: 1 1 560px; max-width: 760px; }
+#board { width: 100%; height: auto; display: block; user-select: none; }
+
+aside { flex: 0 1 340px; background: var(--panel); border-radius: 10px; padding: 1rem; }
+aside h2 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 1rem 0 0.4rem; }
+.buttons { display: flex; gap: 0.5rem; }
+button {
+  flex: 1; padding: 0.5rem; border: 0; border-radius: 6px; font: inherit; font-weight: 600;
+  background: #343747; color: var(--text); cursor: pointer;
+}
+button:hover:not(:disabled) { background: #444860; }
+button:disabled { opacity: 0.4; cursor: default; }
+.message { min-height: 1.3em; color: var(--push); margin: 0.75rem 0 0; }
+.quiet { color: var(--muted); font-size: 0.85rem; margin: 0.25rem 0 0; }
+.legend ul { margin: 0; padding-left: 0; list-style: none; font-size: 0.85rem; line-height: 1.4; }
+.legend li { margin-bottom: 0.3rem; }
+.legend b { display: inline-block; width: 1.3em; }
+.keys { font-size: 0.8rem; color: var(--muted); }
+.k { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 50%; margin: 0 0.2em 0 0.6em; vertical-align: -0.05em; }
+.k.move { background: var(--gold); }
+.k.capture { border: 2px solid var(--capture); }
+.k.push { border: 2px solid var(--push); }
+.k.push-off { border: 2px dashed var(--capture); }
+.log ol { margin: 0; padding-left: 0; list-style: none; max-height: 220px; overflow-y: auto; font-size: 0.8rem; }
+.log li { padding: 0.15rem 0.4rem; border-left: 3px solid; margin-bottom: 2px; }
+.log li.slime { border-color: var(--slime); }
+.log li.void { border-color: var(--void); }
+
+/* board */
+.cell { cursor: pointer; }
+.cell polygon { stroke: #101116; stroke-width: 1.5; transition: fill 0.1s; }
+.cell.shade0 polygon { fill: #3a3d4d; }
+.cell.shade1 polygon { fill: #444858; }
+.cell.shade2 polygon { fill: #4e5264; }
+.cell.rift polygon { fill: #6b5a1c; }
+.cell:hover polygon { filter: brightness(1.2); }
+.cell.last polygon { fill: #5d6a3a; }
+.cell.selected polygon { fill: #8a7a2a; stroke: var(--gold); stroke-width: 3; }
+.cell.target.capture polygon { stroke: var(--capture); stroke-width: 3.5; }
+.cell.target.push polygon { stroke: var(--push); stroke-width: 3.5; }
+.cell.target.push-off polygon { stroke: var(--capture); stroke-width: 3.5; stroke-dasharray: 5 4; }
+.dot { fill: var(--gold); pointer-events: none; }
+.rift-mark { fill: var(--gold); font-size: 22px; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+
+.piece { pointer-events: none; }
+.piece circle { stroke-width: 2.5; }
+.piece.slime circle { fill: var(--slime); stroke: var(--slime-dark); }
+.piece.void circle { fill: var(--void); stroke: var(--void-dark); }
+.piece.blorm circle { stroke: var(--gold); stroke-width: 3.5; }
+.piece text {
+  fill: #fff; font-weight: 800; font-size: 19px; text-anchor: middle; dominant-baseline: middle;
+  paint-order: stroke; stroke: rgba(0, 0, 0, 0.45); stroke-width: 3px;
+}
+
+.banner {
+  position: fixed; left: 50%; top: 1rem; transform: translateX(-50%);
+  padding: 0.9rem 1.6rem; border-radius: 10px; font-size: 1.15rem; font-weight: 700;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); z-index: 10;
+}
+.banner.slime { background: var(--slime-dark); border: 2px solid var(--slime); }
+.banner.void { background: var(--void-dark); border: 2px solid var(--void); }
+.banner.draw { background: #444; border: 2px solid #888; }
+.banner[hidden] { display: none; }

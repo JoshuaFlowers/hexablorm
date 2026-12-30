@@ -101,7 +101,9 @@ E1a and E1b run **in parallel**: they edit separate files and meet only through 
 8. `createState` does **not** evaluate end rules. They're checked only after a move, per the spec ("after every move"). It does validate the data (board, duplicates, team/kind/toMove, ≤1 Blorm per team), but it allows positions that real play can't reach, such as an un-promoted Nubbin on its last row, so puzzles stay possible.
 9. Piece objects are shared between successive states. That's safe because everything is `readonly`; the UI must treat state as immutable (it will, since it keeps a state stack).
 
-## Stage 2: UI (planned now so the engine API fits it)
+## Stage 2: UI
+
+**Status:** ✅ built as planned: Vite + TS + SVG, `npm run dev`. 16 UI tests: 11 controller unit tests, plus 5 happy-dom DOM tests including the full 7-ply game clicked through to the "Slime wins" banner. Full suite 183/183. Playwright skipped, per the cut list. The browser check was manual (see README).
 
 - **Vite + TypeScript, rendered as SVG** (no framework needed). Each cell is a `<polygon>` placed with `toPixel`. SVG gives free hit-testing, crisp scaling, and DOM nodes that tests can query (`data-q`, `data-r`, `data-piece`).
 - **Hot-seat on one screen**, with a fixed orientation: Slime at the bottom, as in the spec.
