@@ -58,7 +58,7 @@ npm run typecheck   # strict TypeScript
 | `tests/random-playouts.test.ts` | invariants after every move of 450 seeded random games |
 | `tests/review.test.ts` | independent review: edge cases and API robustness |
 | `tests/ui-controller.test.ts`, `ui-dom.test.ts` | UI logic, and a full game clicked through in a simulated DOM |
-| `tests/ui-pieces.test.ts` | piece artwork matches the illustrations in `Hexablorm.html` shape for shape (skipped if that file is absent) |
+| `tests/ui-pieces.test.ts` | piece artwork matches the illustrations in `Hexablorm.html` shape for shape (needs a local copy of the instructions, which are not in this repo; skipped otherwise) |
 
 ## Layout
 
