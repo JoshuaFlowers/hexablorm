@@ -11,10 +11,14 @@ import {
   undo,
   type UiState,
 } from './controller';
+import { pieceArt, pieceIcon } from './pieces';
 
 const SIZE = 30; // hex centre-to-corner, px
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const GLYPH: Record<Kind, string> = { blorm: 'B', nubbin: 'N', zoop: 'Z', sproink: 'S', oomf: 'O' };
+// The art is drawn on a -13..13 grid. In Hexablorm.html's board the art scale is 1.55 at a hex size
+// of 27 (cell spacing 46.8), so we keep the same ratio.
+const ART_SCALE = (1.55 / 27) * SIZE;
+const KINDS: readonly Kind[] = ['blorm', 'nubbin', 'zoop', 'sproink', 'oomf'];
 
 function svg<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number> = {}) {
   const el = document.createElementNS(SVG_NS, tag);
@@ -47,12 +51,13 @@ const LAYOUT = `
       <section class="legend">
         <h2>Pieces</h2>
         <ul>
-          <li><b>B</b> Blorm Blorm: 1 step any way. Lose it and you lose. Hold the Rift (★) for an enemy turn to win.</li>
-          <li><b>N</b> Nubbin: 1 step forward to an empty cell; captures sideways. Becomes a Zoop on the last row.</li>
-          <li><b>Z</b> Zoop: slides any distance in a straight line.</li>
-          <li><b>S</b> Sproink: jumps to a cell 3 away, not in a straight line.</li>
-          <li><b>O</b> Oomf: 1 step; pushes the piece there 1 further (off the board removes it).</li>
+          <li data-kind="blorm"><b>Blorm Blorm</b>: 1 step any way. Lose it and you lose. Hold the Rift (★) for an enemy turn to win.</li>
+          <li data-kind="nubbin"><b>Nubbin</b>: 1 step forward to an empty cell; captures sideways. Becomes a Zoop on the last row.</li>
+          <li data-kind="zoop"><b>Zoop</b>: slides any distance in a straight line.</li>
+          <li data-kind="sproink"><b>Sproink</b>: jumps to a cell 3 away, not in a straight line.</li>
+          <li data-kind="oomf"><b>Oomf</b>: 1 step; pushes the piece there 1 further (off the board removes it).</li>
         </ul>
+        <p class="teams"><span class="swatch slime"></span>Slime (moves first, bottom) <span class="swatch void"></span>Void (top)</p>
         <p class="keys"><span class="k move"></span>move <span class="k capture"></span>capture <span class="k push"></span>push <span class="k push-off"></span>push off board</p>
       </section>
       <section class="log">
@@ -70,6 +75,13 @@ export function mount(root: HTMLElement, initial: UiState = newGame()) {
   let ui = initial;
   const $ = <T extends Element>(sel: string) => root.querySelector<T>(sel)!;
   const board = $<SVGSVGElement>('#board');
+  for (const kind of KINDS) {
+    const li = root.querySelector(`.legend li[data-kind="${kind}"]`)!;
+    const icons = document.createElement('span');
+    icons.className = 'icons';
+    icons.append(pieceIcon(kind, 'slime', 24), pieceIcon(kind, 'void', 24));
+    li.prepend(icons);
+  }
 
   // viewBox from the cell extents
   const pts = allCells().map((c) => toPixel(c, SIZE));
@@ -124,11 +136,12 @@ export function mount(root: HTMLElement, initial: UiState = newGame()) {
         g.append(star);
       }
       if (piece) {
-        const pg = svg('g', { class: `piece ${piece.team} ${piece.kind}`, 'data-piece': `${piece.team}-${piece.kind}` });
-        pg.append(svg('circle', { cx: x, cy: y, r: piece.kind === 'blorm' ? SIZE * 0.68 : SIZE * 0.58 }));
-        const label = svg('text', { x, y: y + 1 });
-        label.textContent = GLYPH[piece.kind];
-        pg.append(label);
+        const pg = svg('g', {
+          class: `piece ${piece.team} ${piece.kind}`,
+          'data-piece': `${piece.team}-${piece.kind}`,
+          transform: `translate(${x.toFixed(2)},${y.toFixed(2)}) scale(${ART_SCALE.toFixed(3)})`,
+        });
+        pg.append(pieceArt(piece.kind, piece.team));
         g.append(pg);
       }
       if (t === 'move') g.append(svg('circle', { cx: x, cy: y, r: SIZE * 0.18, class: 'dot' }));

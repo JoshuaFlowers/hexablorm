@@ -45,7 +45,7 @@ UPPERCASE letters are Slime, lowercase are Void, and `*` is the Rift. B = Blorm 
 ## Tests
 
 ```bash
-npm test            # all 183 tests (about 15 s, mostly the 450 random playouts)
+npm test            # all 191 tests (about 15 s, mostly the 450 random playouts)
 npm run typecheck   # strict TypeScript
 ```
 
@@ -58,12 +58,13 @@ npm run typecheck   # strict TypeScript
 | `tests/random-playouts.test.ts` | invariants after every move of 450 seeded random games |
 | `tests/review.test.ts` | independent review: edge cases and API robustness |
 | `tests/ui-controller.test.ts`, `ui-dom.test.ts` | UI logic, and a full game clicked through in a simulated DOM |
+| `tests/ui-pieces.test.ts` | piece artwork matches the illustrations in `Hexablorm.html` shape for shape (skipped if that file is absent) |
 
 ## Layout
 
 ```
 src/engine/   pure, immutable engine (no DOM): board, state, movegen, apply, index (public API)
-src/ui/       controller.ts (all UI logic, pure), view.ts (SVG rendering), style.css, main.ts
+src/ui/       controller.ts (all UI logic, pure), view.ts (SVG rendering), pieces.ts (alien artwork), style.css, main.ts
 scripts/      demo.ts (headless CLI)
 PLAN.md       plan, staged deliverables, rule interpretations
 ```
