@@ -53,6 +53,7 @@ A move is just `{from, to}`. There are no move options: promotion is forced, and
 
 Each stage has a **gate** (tests that must be green) before the next stage starts.
 
+**Status:** E0 ✅ · E1a ✅ · E1b ✅ (+38 unit tests in `tests/apply.test.ts`) · E2 ✅ 131/131 green across 7 files, `tsc` clean, `npm run demo` plays to a result · E3 ✅ no rule bugs found; 3 robustness findings (unvalidated team/kind/toMove in `createState`, mutable rule constants) fixed + two-Blorms-per-team rejected; 35 review tests in `tests/review.test.ts` → **167/167 green across 8 files**
 
 | Stage | Deliverable | Who | Gate |
 |---|---|---|---|

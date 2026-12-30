@@ -1,28 +1,33 @@
 // Board geometry and fixed rule data. No game logic here.
 import type { CellKey, Coord, Team } from './types';
 
+// Rule data is frozen so no caller (e.g. the UI) can silently change the rules at runtime.
+function deepFreeze(cs: Coord[]): readonly Coord[] {
+  return Object.freeze(cs.map((c) => Object.freeze(c)));
+}
+
 export const BOARD_RADIUS = 5;
-export const RIFT: Coord = { q: 0, r: 0 };
+export const RIFT: Coord = Object.freeze({ q: 0, r: 0 });
 
 /** The 6 single steps, in the order given in the spec. */
-export const DIRECTIONS: readonly Coord[] = [
+export const DIRECTIONS: readonly Coord[] = deepFreeze([
   { q: 1, r: 0 },
   { q: -1, r: 0 },
   { q: 0, r: -1 },
   { q: 1, r: -1 },
   { q: 0, r: 1 },
   { q: -1, r: 1 },
-];
+]);
 
 /** Rule 7: the 12 Sproink jumps, in the order given in the spec. */
-export const SPROINK_JUMPS: readonly Coord[] = [
+export const SPROINK_JUMPS: readonly Coord[] = deepFreeze([
   { q: 1, r: -3 }, { q: 2, r: -3 }, { q: 3, r: -2 }, { q: 3, r: -1 },
   { q: 2, r: 1 }, { q: 1, r: 2 }, { q: -1, r: 3 }, { q: -2, r: 3 },
   { q: -3, r: 2 }, { q: -3, r: 1 }, { q: -2, r: -1 }, { q: -1, r: -2 },
-];
+]);
 
 /** Rule 5: the row on which a team's Nubbin becomes a Zoop. */
-export const PROMOTION_ROW: Readonly<Record<Team, number>> = { slime: -BOARD_RADIUS, void: BOARD_RADIUS };
+export const PROMOTION_ROW: Readonly<Record<Team, number>> = Object.freeze({ slime: -BOARD_RADIUS, void: BOARD_RADIUS });
 
 export function cellKey(c: Coord): CellKey {
   return `${c.q},${c.r}`;
