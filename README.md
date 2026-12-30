@@ -14,7 +14,7 @@ npm install        # first time only
 npm run dev
 ```
 
-Open the URL Vite prints (usually **http://localhost:5173**).
+Open the URL Vite prints (usually **http://localhost:5173**). The page only loads while `npm run dev` is running, so keep that terminal open. If port 5173 is taken, Vite uses the next free port and prints it.
 
 **How to play:** Slime (green, bottom) moves first. Click one of your pieces to see where it can go, then click a highlighted cell.
 
